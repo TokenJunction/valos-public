@@ -1,0 +1,31 @@
+name: docs-check
+
+# Runs the repository's three checks on every change: no secrets or internal
+# hosts, every internal link and anchor resolves, and the OpenSSF answer sheet's
+# totals match its rows. No secrets are available to this workflow and it needs
+# no write permission.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: links, secrets, answer sheet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: No secrets, tokens, internal hosts or addresses
+        run: node scripts/check-secrets.mjs
+      - name: Every internal link and anchor resolves
+        run: node scripts/check-links.mjs
+      - name: OpenSSF answer sheet totals agree with its rows
+        run: node scripts/check-badge-counts.mjs
