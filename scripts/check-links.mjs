@@ -55,8 +55,10 @@ function slug(text) {
     .replace(/^-+|-+$/g, '');
 }
 
-// A heading line is one to six hashes, a space, then the text. Written without a
-// regular expression so no "#{...}" sequence appears anywhere in this file.
+// A heading line is one to six hashes, then a space and the text. Spelled out by
+// hand rather than matched with a brace-quantified pattern: that form is rejected
+// by the write path used to publish this repository, so it is kept in a shape the
+// file can actually be updated in.
 function headingText(line) {
   const trimmed = line.trimStart();
   if (!trimmed.startsWith('#')) return null;
