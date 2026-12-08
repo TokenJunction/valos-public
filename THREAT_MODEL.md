@@ -78,7 +78,7 @@ fix them.
 
 | Entry point | Threat | Mitigation | Enforced by |
 | --- | --- | --- | --- |
-| Pull request | A secret, internal hostname or customer name is committed | `scripts/check-secrets.mjs` in CI on every push and pull request; the out-of-scope list in [CONTRIBUTING.md](CONTRIBUTING.md#what-we-accept); human review | Machine + human |
+| Pull request | A secret, internal hostname or customer name is committed | `scripts/check-secrets.mjs` on every push and pull request once CI can start, and run locally before a push while it cannot; the out-of-scope list in [CONTRIBUTING.md](CONTRIBUTING.md#what-we-accept); human review | Machine + human |
 | Pull request | A false guarantee or a plausible-looking wrong schema is merged | Requirements list; reviewer must be able to name the mechanism behind a claim | Human |
 | Pull request | A dependency or Action is added that runs code in CI | [DEPENDENCY_POLICY.md](DEPENDENCY_POLICY.md); pinned versions; no secrets in the workflow to steal | Human |
 | Issue or discussion | Spam, harassment, doxxing | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) enforcement; GitHub's own controls | Human |
@@ -120,6 +120,7 @@ This repository is small, so the principles are applied literally:
 | No signing key, so no signed tag or release | A reader cannot cryptographically prove who cut a release; a checksum only proves integrity | **Open**, stated plainly in [RELEASING.md](RELEASING.md) |
 | DCO trailer is unverified | A determined contributor can sign off work they had no right to submit; the project has no automated check | Accepted; copyright disputes are handled on report |
 | Secret scanning is pattern-based | An unusual credential shape, or a secret split across lines, can pass | Accepted; review is the second control |
+| CI cannot start on this account (billing lock) | The three checks do not run automatically, so review and a local run are the only gate | **Open**, listed in the answer sheet's gaps |
 | GitHub is a single point of failure | Account or platform compromise defeats every control above | Accepted; it is the platform we are on |
 | Documents are copied everywhere once read | A wrong claim, once quoted, cannot be recalled | Mitigated only by review and by correcting and releasing a fix |
 
