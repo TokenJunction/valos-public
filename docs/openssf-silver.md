@@ -21,9 +21,11 @@ and **produces no software**. That framing decides most of the answers below:
   an N/A.
 - Where the private implementation does something that matters to a reader, the
   answer says so in prose, but it is not counted as met.
-- Eight criteria are genuinely **unmet**. They are listed with the work needed at
+- Nine criteria are genuinely **unmet**. They are listed with the work needed at
   the end, under [Gaps](#gaps) — including the two that make a silver claim
-  impossible today: a single maintainer, and no signed release.
+  impossible today (a single maintainer, and no signed release) and one that is
+  outside our control as things stand: GitHub Actions will not start a job on this
+  account, so the test suite exists but has never reported a result.
 
 If you think a criterion marked N/A should apply to this project, say so in an
 issue. The answer sheet is a claim, and claims are meant to be challenged.
@@ -70,7 +72,7 @@ merely unsigned.
 | 32 | `dependency_monitoring` | N/A | There are no dependencies in this repository to monitor. For the repositories that do have them, the policy records that Semgrep runs in GitLab CI and Dependabot runs on GitHub, and it states the limits of both. | [DEPENDENCY_POLICY.md#watch](https://github.com/TokenJunction/valos-public/blob/main/DEPENDENCY_POLICY.md#how-we-keep-watch) |
 | 33 | `updateable_reused_components` | N/A | No externally-maintained component is reused here, so there is nothing to identify or update. | — |
 | 34 | `interfaces_current` | N/A | The repository has no technology stack and no deprecated API surface of its own; the interface it documents is versioned by release tag. | — |
-| 35 | `automated_integration_testing` | Met | `.github/workflows/docs-check.yml` runs three checks on every push to `main` and every pull request: link and anchor resolution, a secret/internal-host/address scan, and consistency of this answer sheet. Each prints a pass or fail report and exits non-zero on failure, and the workflow status is the report. It is a document-integrity suite, not a code test suite, and it is described as such. | [docs-check.yml](https://github.com/TokenJunction/valos-public/blob/main/.github/workflows/docs-check.yml) |
+| 35 | `automated_integration_testing` | Unmet | `.github/workflows/docs-check.yml` defines three checks for every push to `main` and every pull request — link and anchor resolution, a secret/internal-host/address scan, and consistency of this answer sheet — but no job has ever started: the check run on `main` carries the annotation "The job was not started because your account is locked due to a billing issue". So there is no automated report yet, only a committed workflow and three checks that pass when run locally under Node 20 and Node 24. Nothing more is claimed. | [docs-check.yml](https://github.com/TokenJunction/valos-public/blob/main/.github/workflows/docs-check.yml) |
 | 36 | `regression_tests_added50` | N/A | No software bugs are fixed in this repository. A documentation defect is fixed by correcting the document and, when the defect was mechanical, by adding the check that would have caught it — the link and secret scans exist for exactly that reason. | [CONTRIBUTING.md#what-we-accept](https://github.com/TokenJunction/valos-public/blob/main/CONTRIBUTING.md#what-we-accept) |
 | 37 | `test_statement_coverage80` | N/A | There are no statements to cover: the repository holds documents and three small scripts, and no coverage tool is configured or claimed. | — |
 | 38 | `test_policy_mandated` | N/A | No software functionality is added to this repository, so there is no new code for a test policy to cover. The three checks are the repository's regression net. | [README.md#verifying](https://github.com/TokenJunction/valos-public/blob/main/README.md#verifying-this-repository) |
@@ -92,7 +94,7 @@ merely unsigned.
 | 54 | `static_analysis_common_vulnerabilities` | Unmet | No static analyser runs over this repository's three Node scripts. A FLOSS tool exists for the language, so this cannot be claimed as N/A. Semgrep runs in GitLab CI for the implementation repositories but does not cover this one. | [DEPENDENCY_POLICY.md#watch](https://github.com/TokenJunction/valos-public/blob/main/DEPENDENCY_POLICY.md#how-we-keep-watch) |
 | 55 | `dynamic_analysis_unsafe` | N/A | No memory-unsafe language is used anywhere in this repository; there is no native code, no fuzzing target and no scanner to point at. | — |
 
-**Totals: 15 met, 8 unmet, 32 not applicable — 55 criteria.**
+**Totals: 14 met, 9 unmet, 32 not applicable — 55 criteria.**
 
 ## Gaps
 
@@ -107,6 +109,7 @@ item names the artefact that will exist when it is done.
 | **G4. No runnable quick start** | `documentation_quick_start` | Publish the queue client and its tests in this repository under the repository licence, with no private imports, plus a worked example that CI executes against a stub server. The README section then stops saying "not published yet". | Maintainer |
 | **G5. Style not machine-enforced** | `coding_standards_enforced` | Add `markdownlint-cli2` (or an equivalent) with a committed configuration to `docs-check.yml`, fix the existing violations it finds, and make a failing lint block a merge. | Maintainer |
 | **G6. No static analysis of the scripts** | `static_analysis_common_vulnerabilities` | Run Semgrep with its JavaScript ruleset over `scripts/` in the same workflow, pin the ruleset version, and fail the job on a finding. | Maintainer |
+| **G7. CI never runs** | `automated_integration_testing` | Resolve the account's billing lock, or run the workflow somewhere jobs can start, then confirm a green run of `docs-check` on `main` and link the run here. The checks themselves already pass locally, under both Node 20 and Node 24. | Owner |
 
 Two further items would make the sheet stronger but are not counted as gaps
 because no criterion depends on them: automating the DCO check, and an
@@ -114,9 +117,9 @@ accessibility audit of the rendered pages.
 
 ## What is needed from the owner
 
-Gaps G1, G2 and G3 cannot be closed by an automated change. They need a person
+Gaps G1, G2, G3 and G7 cannot be closed by an automated change. They need a person
 with the GitHub account and the legal authority: a sign-in to the badge
 application, a key decision (or a Sigstore decision) with the key generated and
-its public half published, and a second named maintainer. Until those three are
-done, this project is honestly **not** eligible for silver, whatever the rest of
-the table says.
+its public half published, a second named maintainer, and GitHub Actions able to
+start a job on this account. Until those four are done, this project is honestly
+**not** eligible for silver, whatever the rest of the table says.
