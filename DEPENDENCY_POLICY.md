@@ -70,12 +70,15 @@ repository because this repository has nothing to scan:
   GitHub-hosted repositories and opens update pull requests, which get the same
   review as a human's.
 
-Neither covers a Markdown-only repository, so this one runs its own three checks
+Neither covers a Markdown-only repository, so this one has its own three checks
 in `.github/workflows/docs-check.yml` instead: link resolution, a secret and
 internal-host scan, and a consistency check on
 [docs/openssf-silver.md](docs/openssf-silver.md). The secret scan is the
 equivalent control here — it is what stops a credential or an internal hostname
-reaching a public document.
+reaching a public document. The workflow is committed and configured for every
+push; GitHub Actions currently refuses to start jobs on this account (a billing
+lock), so in practice those checks are run locally before a push, and that gap is
+recorded in the answer sheet.
 
 **Known limitation.** These mechanisms report; they do not prove. A green
 Dependabot dashboard means the manifests are current, not that the code is safe,
