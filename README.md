@@ -117,8 +117,8 @@ latency or cost: a queue write can be delayed, retried or refused by policy.
 
 ## Verifying this repository
 
-There is nothing to compile, but there are three checks, and they run on every
-push and pull request:
+There is nothing to compile, but there are three checks, and
+`.github/workflows/docs-check.yml` runs them on every push and pull request:
 
 ```bash
 node scripts/check-links.mjs        # every internal link and heading anchor resolves
@@ -128,6 +128,12 @@ node scripts/check-badge-counts.mjs # the OpenSSF answer sheet's totals add up
 
 They need Node 18 or later and no packages. If a check fails on a document you
 touched, fix the document.
+
+One caveat, stated rather than hidden: as of 8 December 2026 GitHub Actions does
+not start jobs on this account — GitHub reports the account as locked over a
+billing issue — so the workflow is committed but has never executed. Until that
+is resolved, run the three commands yourself; none of them needs the network. The
+gap is tracked in [docs/openssf-silver.md](docs/openssf-silver.md#gaps).
 
 ## Contributing
 
